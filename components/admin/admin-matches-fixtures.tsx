@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarClock, Plus, Sparkles, UserCheck, Ban } from 'lucide-react';
 import { useToast } from '@/components/providers';
 import { Badge } from '@/components/ui/badge';
@@ -60,6 +60,14 @@ export function AdminMatchesFixturesPanel({
   });
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['admin'] });
+
+  const eventTeamsQuery = useQuery({
+    queryKey: ['admin', 'event-teams', matchForm.eventId],
+    queryFn: () => adminApi.getEventTeams(matchForm.eventId),
+    enabled: matchDialogOpen && Boolean(matchForm.eventId),
+  });
+
+  const registeredEventTeams = eventTeamsQuery.data?.teams ?? [];
 
   const createMatchMutation = useMutation({
     mutationFn: () =>
@@ -188,6 +196,8 @@ export function AdminMatchesFixturesPanel({
               setMatchForm((f) => ({
                 ...f,
                 eventId: events[0]?.id ?? '',
+                teamAId: '',
+                teamBId: '',
                 venue: events[0]?.venue ?? '',
               }));
               setMatchDialogOpen(true);
@@ -324,6 +334,8 @@ export function AdminMatchesFixturesPanel({
                 setMatchForm((f) => ({
                   ...f,
                   eventId: e.target.value,
+                  teamAId: '',
+                  teamBId: '',
                   venue: ev?.venue ?? f.venue,
                 }));
               }}
@@ -341,12 +353,19 @@ export function AdminMatchesFixturesPanel({
               <Label>Team A</Label>
               <Select
                 required
+                disabled={eventTeamsQuery.isLoading || registeredEventTeams.length === 0}
                 value={matchForm.teamAId}
                 onChange={(e) => setMatchForm((f) => ({ ...f, teamAId: e.target.value }))}
               >
-                <option value="">Select Team A</option>
-                {teams.map((t) => (
-                  <option key={t.id} value={t.id}>
+                <option value="">
+                  {eventTeamsQuery.isLoading
+                    ? 'Loading registered teams...'
+                    : registeredEventTeams.length === 0
+                      ? 'No teams registered for event'
+                      : 'Select Team A'}
+                </option>
+                {registeredEventTeams.map((t) => (
+                  <option key={t.id} value={t.id} disabled={t.id === matchForm.teamBId}>
                     {t.name}
                   </option>
                 ))}
@@ -356,18 +375,35 @@ export function AdminMatchesFixturesPanel({
               <Label>Team B</Label>
               <Select
                 required
+                disabled={eventTeamsQuery.isLoading || registeredEventTeams.length === 0}
                 value={matchForm.teamBId}
                 onChange={(e) => setMatchForm((f) => ({ ...f, teamBId: e.target.value }))}
               >
-                <option value="">Select Team B</option>
-                {teams.map((t) => (
-                  <option key={t.id} value={t.id}>
+                <option value="">
+                  {eventTeamsQuery.isLoading
+                    ? 'Loading registered teams...'
+                    : registeredEventTeams.length === 0
+                      ? 'No teams registered for event'
+                      : 'Select Team B'}
+                </option>
+                {registeredEventTeams.map((t) => (
+                  <option key={t.id} value={t.id} disabled={t.id === matchForm.teamAId}>
                     {t.name}
                   </option>
                 ))}
               </Select>
             </div>
           </div>
+
+          {eventTeamsQuery.isError ? (
+            <p className="text-xs text-rose-600 dark:text-rose-400">
+              {(eventTeamsQuery.error as Error)?.message ?? 'Unable to load teams for this event.'}
+            </p>
+          ) : !eventTeamsQuery.isLoading && registeredEventTeams.length === 0 ? (
+            <p className="text-xs text-amber-600 dark:text-amber-400">
+              No teams are registered for this event yet. Add teams in Events &amp; Teams first.
+            </p>
+          ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">

@@ -238,6 +238,27 @@ export const adminApi = {
     }),
   deleteTeam: (id: string) =>
     apiRequest<{ message: string }>(`/admin/teams/${id}`, { method: 'DELETE' }),
+  getEventTeams: async (eventId: string) => {
+    const data = await apiRequest<
+      | {
+          teams?: Team[];
+          event_teams?: Array<{ team?: Team | null }>;
+          eventTeams?: Array<{ team?: Team | null }>;
+        }
+      | Team[]
+    >(`/events/${encodeURIComponent(eventId)}/teams`);
+
+    if (Array.isArray(data)) {
+      return { teams: data };
+    }
+    if (Array.isArray(data?.teams)) {
+      return { teams: data.teams };
+    }
+    const mapped = (data?.event_teams ?? data?.eventTeams ?? [])
+      .map((item) => item.team)
+      .filter((t): t is Team => Boolean(t));
+    return { teams: mapped };
+  },
   addTeamsToEvent: (eventId: string, teamIds: string[]) =>
     apiRequest<{ added: unknown[] }>(`/admin/events/${eventId}/teams`, {
       method: 'POST',

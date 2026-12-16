@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Rungbhoomi | College Sports Day Management System',
+  title: 'Runbhoomi | College Sports Day Management System',
   description:
     'Live scores, tournament fixtures, referee scoring console, and sports day administration.',
 };

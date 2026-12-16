@@ -11,9 +11,11 @@ export default function EventDetailsPage({ params }: PageProps<'/events/[id]'>) 
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl space-y-4 p-8">
-          <Skeleton className="h-14" />
-          <Skeleton className="h-48" />
+        <div className="live-hub-canvas min-h-screen">
+          <div className="mx-auto max-w-6xl space-y-4 px-3.5 py-6 sm:px-6 lg:px-8">
+            <Skeleton className="h-14 rounded-2xl bg-[#ECE8D4]" />
+            <Skeleton className="h-48 rounded-[28px] bg-[#ECE8D4]" />
+          </div>
         </div>
       }
     >

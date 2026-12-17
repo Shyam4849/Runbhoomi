@@ -74,7 +74,7 @@ export function LiveHubHero({
           <div className="mt-4 space-y-4">
             <div>
               <h1 className="text-2xl font-extrabold tracking-tight text-[#1E1F16] sm:text-3xl">
-                {settings?.sports_day_name ?? 'Runbhoomi'} Live Scores
+                {'Runbhoomi'} Live Scores
               </h1>
               <p className="mt-1 max-w-2xl text-xs font-medium text-[#6E6D61] sm:text-sm">
                 {settings?.tagline ??

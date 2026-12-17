@@ -76,7 +76,7 @@ export function Navbar({
                     : 'text-slate-900 dark:text-white'
               )}
             >
-              {sportsDayName ?? 'Runbhoomi'}
+              {'Runbhoomi'}
             </p>
             <p
               className={cn(
@@ -145,35 +145,35 @@ export function Navbar({
                 'ml-0.5 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-bold tracking-wide sm:ml-1 sm:gap-1.5 sm:px-3 sm:text-[11px]',
                 isLiveHub
                   ? cn(
-                      'inline-flex',
-                      realtimeStatus === 'connected'
-                        ? 'bg-[#1E1F16] text-[#FAF9F3]'
-                        : 'bg-[#FAF9F3] text-[#6E6D61] ring-1 ring-[#E6E3D5]'
-                    )
+                    'inline-flex',
+                    realtimeStatus === 'connected'
+                      ? 'bg-[#1E1F16] text-[#FAF9F3]'
+                      : 'bg-[#FAF9F3] text-[#6E6D61] ring-1 ring-[#E6E3D5]'
+                  )
                   : isBroadcast
                     ? cn(
-                        'hidden sm:inline-flex',
-                        realtimeStatus === 'connected'
-                          ? 'bg-[#CCFF00]/15 text-[#CCFF00] ring-1 ring-[#CCFF00]/35'
-                          : 'bg-white/10 text-zinc-300 ring-1 ring-white/15'
-                      )
+                      'hidden sm:inline-flex',
+                      realtimeStatus === 'connected'
+                        ? 'bg-[#CCFF00]/15 text-[#CCFF00] ring-1 ring-[#CCFF00]/35'
+                        : 'bg-white/10 text-zinc-300 ring-1 ring-white/15'
+                    )
                     : cn(
-                        'hidden sm:inline-flex',
-                        realtimeStatus === 'connected'
-                          ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500/30 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : 'bg-slate-100 text-slate-600'
-                      )
+                      'hidden sm:inline-flex',
+                      realtimeStatus === 'connected'
+                        ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500/30 dark:bg-emerald-950/60 dark:text-emerald-300'
+                        : 'bg-slate-100 text-slate-600'
+                    )
               )}
             >
               <Radio
                 className={cn(
                   'h-3 w-3 shrink-0',
                   realtimeStatus === 'connected' &&
-                    (isLiveHub
-                      ? 'animate-pulse text-emerald-400'
-                      : isBroadcast
-                        ? 'animate-pulse text-[#CCFF00]'
-                        : 'animate-pulse text-emerald-600')
+                  (isLiveHub
+                    ? 'animate-pulse text-emerald-400'
+                    : isBroadcast
+                      ? 'animate-pulse text-[#CCFF00]'
+                      : 'animate-pulse text-emerald-600')
                 )}
               />
               <span className="hidden sm:inline">
